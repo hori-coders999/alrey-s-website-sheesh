@@ -1,0 +1,726 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alrey's Profile Blog Website</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables */
+        :root {
+            --primary: #ff8d0a;
+            --bg-dark: #0a0a0a;
+            --glass: rgba(255, 255, 255, 0.03);
+            --nav-bg: rgba(17, 17, 17, 0.95);
+        }
+
+        /* Reset & Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-dark);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- TOP NAVBAR --- */
+        nav {
+            background: var(--nav-bg);
+            width: 100%;
+            height: 80px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            border-bottom: 3px solid var(--primary);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 900;
+            font-size: 26px;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+        .logo span { color: var(--primary); }
+
+        nav ul { 
+            list-style: none; 
+            display: flex; 
+            align-items: center;
+            height: 100%;
+        }
+        
+        nav ul li { 
+            position: relative; 
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul li a {
+            color: #aaa;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 13px;
+            padding: 0 20px;
+            transition: 0.3s;
+            letter-spacing: 1px;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary);
+        }
+
+        /* --- DROPDOWN --- */
+        .dropdown {
+            position: absolute;
+            top: 80px;
+            left: 0;
+            width: 280px;
+            background: #111;
+            border: 2px solid var(--primary);
+            border-top: none;
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: 0.4s ease;
+            padding: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        nav ul li:hover .dropdown {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .music-track {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: #1a1a1a;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 11px;
+            transition: 0.3s;
+        }
+
+        .music-track:hover { 
+            background: #222; 
+            border-left: 4px solid var(--primary);
+            color: var(--primary);
+        }
+
+        /* --- SECTIONS --- */
+        main { margin-top: 80px; }
+        section { display: none; min-height: calc(100vh - 80px); }
+        #hero-section { display: flex; } /* Show Hero by default */
+
+        /* --- HERO SECTION --- */
+        .hero {
+            align-items: center;
+            justify-content: center;
+            padding: 0 8%;
+            position: relative;
+            background: var(--primary);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 200%; height: 100%;
+            background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.08) 0px, rgba(0, 0, 0, 0.08) 2px, transparent 2px, transparent 20px);
+            animation: moveBackground 15s linear infinite;
+        }
+
+        .hero-text { flex: 1; z-index: 2; animation: slideInLeft 1s ease-out; }
+        .hero-text h1 {
+            font-size: clamp(40px, 8vw, 80px);
+            background: #111;
+            color: #fff;
+            padding: 10px 20px;
+            line-height: 1.1;
+            display: inline-block;
+            transform: skewX(-5deg);
+        }
+
+        .hero-img-container { flex: 1; z-index: 2; display: flex; justify-content: center; }
+        .hero-img-container img {
+            height: 70vh;
+            filter: drop-shadow(20px 20px 0px rgba(0,0,0,0.3));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* --- ABOUT SECTION --- */
+        #about-section {
+            padding: 60px 10%;
+            background-image: radial-gradient(circle at 20% 30%, #1a1a1a 0%, #0a0a0a 100%);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            border: 1px solid rgba(253, 137, 3, 0.2);
+            padding: 30px;
+            border-radius: 4px;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 28px;
+            color: var(--primary);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .section-title::after { content: ""; height: 2px; flex: 1; background: #333; }
+
+        .motto-box {
+            grid-column: span 2;
+            background: var(--primary);
+            color: #000;
+            padding: 25px;
+            font-style: italic;
+            font-weight: 700;
+            box-shadow: 10px 10px 0px #111;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .motto-box small {
+            display: block;
+            text-align: right;
+            margin-top: 15px;
+            font-style: normal;
+            font-size: 14px;
+        }
+
+        .list-item { list-style: none; margin-bottom: 10px; padding-left: 25px; position: relative; color: #ccc; }
+        .list-item::before { content: "◢"; position: absolute; left: 0; color: var(--primary); font-size: 12px; }
+
+        .anime-tag {
+            display: inline-block;
+            background: #222;
+            padding: 5px 12px;
+            margin: 4px;
+            border-radius: 20px;
+            font-size: 12px;
+            border: 1px solid #333;
+        }
+
+        .anime-link {
+            display: inline-block;
+            background: var(--primary);
+            color: #000;
+            padding: 5px 12px;
+            margin: 4px 4px 4px 0;
+            border-radius: 20px;
+            font-size: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            border: 1px solid var(--primary);
+        }
+
+        .anime-link:hover {
+            background: transparent;
+            color: var(--primary);
+        }
+
+        /* --- GALLERY SECTION --- */
+        #gallery-section {
+            flex-direction: column;
+            align-items: center;
+            padding: 80px 5%;
+        }
+
+        .folder-container {
+            cursor: pointer;
+            position: relative;
+            width: 160px;
+            height: 120px;
+            transition: 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .folder-container:hover { transform: scale(1.05) rotate(-2deg); }
+
+        .folder-back {
+            position: absolute;
+            bottom: 0; width: 100%; height: 85%;
+            background: #0a0a0a;
+            border-radius: 0 10px 10px 10px;
+            border: 2px solid var(--primary);
+        }
+
+        .folder-tab {
+            position: absolute;
+            top: 5px; left: 0; width: 50px; height: 20px;
+            background: var(--primary);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .folder-front {
+            position: absolute;
+            bottom: 0; width: 100%; height: 80%;
+            background: #333;
+            border-radius: 0 10px 10px 10px;
+            border: 1px solid rgba(253, 137, 3, 0.5);
+            transition: 0.4s;
+            transform-origin: bottom;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 14px;
+            color: var(--primary);
+            font-family: 'Oswald';
+        }
+
+        .folder-container:hover .folder-front { transform: skewX(-15deg) scaleY(0.8); }
+
+        .gallery-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 40px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.5s ease;
+            pointer-events: none;
+        }
+
+        .gallery-wrap.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+        .gallery-item {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            border: 2px solid #222;
+            cursor: zoom-in;
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover { border-color: var(--primary); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        /* --- LIGHTBOX --- */
+        .lightbox {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(10px);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .lightbox img { max-width: 90%; max-height: 80%; border: 3px solid var(--primary); }
+        .lightbox-desc {
+            margin-top: 20px; padding: 15px 40px;
+            background: var(--primary); color: #000;
+            font-weight: bold; text-transform: uppercase;
+        }
+        .close-btn { position: absolute; top: 20px; right: 30px; font-size: 50px; cursor: pointer; }
+
+        /* --- SLASH TRANSITION --- */
+        #slash-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 999; pointer-events: none; display: none; }
+        .slash-part { position: absolute; width: 150%; height: 100%; background: #111; transition: transform 0.6s cubic-bezier(0.8, 0, 0.2, 1); }
+        .slash-top { top: 0; left: -150%; transform: skewX(-25deg); border-bottom: 10px solid var(--primary); }
+        .slash-bottom { bottom: 0; right: -150%; transform: skewX(-25deg); border-top: 10px solid var(--primary); }
+        .active-slash .slash-top { transform: translateX(100%) skewX(-25deg); }
+        .active-slash .slash-bottom { transform: translateX(-100%) skewX(-25deg); }
+
+        /* --- ANIMATIONS --- */
+        @keyframes moveBackground { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+    
+    /* --- GLITCH ANIMATION --- */
+/* --- THE 3-SECOND TURBO SEIZURE --- */
+.glitch-seizure {
+    position: relative;
+    display: inline-block;
+    /* Total cycle is 3s. Glitch happens in the first 0.6s (20%) */
+    animation: shake 3s infinite; 
+}
+
+.glitch-seizure::before,
+.glitch-seizure::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #111; /* Match your H1 background */
+    opacity: 0;
+}
+
+.glitch-seizure::before {
+    left: 4px; /* Increased offset for more "speed" */
+    text-shadow: -4px 0 #ff00c1;
+    animation: seizure-1 3s infinite;
+}
+
+.glitch-seizure::after {
+    left: -4px;
+    text-shadow: 4px 0 var(--primary);
+    animation: seizure-2 3s infinite;
+}
+
+/* 1. Ultra-Fast Vibration (0s to 0.6s) */
+@keyframes shake {
+    0% { transform: translate(0); }
+    2% { transform: translate(-3px, 2px); }
+    4% { transform: translate(3px, -2px); }
+    6% { transform: translate(-3px, -2px); }
+    8% { transform: translate(3px, 2px); }
+    10% { transform: translate(-5px, 0px); }
+    12% { transform: translate(5px, 0px); }
+    14% { transform: translate(-2px, 3px); }
+    16% { transform: translate(2px, -3px); }
+    18% { transform: translate(-1px, 1px); }
+    20% { transform: translate(0); } 
+    20.1%, 100% { transform: translate(0); } /* Calm for 2.4s */
+}
+
+/* 2. Rapid Shredding Layer 1 */
+@keyframes seizure-1 {
+    0% { opacity: 1; clip-path: inset(80% 0 1% 0); transform: translate(-10px); }
+    2% { clip-path: inset(10% 0 70% 0); transform: translate(10px); }
+    4% { clip-path: inset(40% 0 45% 0); transform: translate(-15px); }
+    6% { clip-path: inset(20% 0 20% 0); transform: translate(15px); }
+    8% { clip-path: inset(55% 0 5% 0); transform: translate(-10px); }
+    10% { clip-path: inset(5% 0 85% 0); transform: translate(5px); }
+    12% { clip-path: inset(30% 0 30% 0); transform: translate(-5px); }
+    14% { clip-path: inset(70% 0 5% 0); transform: translate(10px); }
+    16% { clip-path: inset(15% 0 60% 0); transform: translate(-10px); }
+    18% { clip-path: inset(45% 0 45% 0); transform: translate(5px); }
+    20% { opacity: 1; clip-path: inset(0 0 0 0); transform: translate(0); }
+    20.1%, 100% { opacity: 0; } /* Invisible for 2.4s */
+}
+
+/* 3. Rapid Shredding Layer 2 */
+@keyframes seizure-2 {
+    0% { opacity: 1; clip-path: inset(5% 0 85% 0); transform: translate(10px); }
+    2% { clip-path: inset(60% 0 15% 0); transform: translate(-10px); }
+    4% { clip-path: inset(15% 0 65% 0); transform: translate(15px); }
+    6% { clip-path: inset(80% 0 10% 0); transform: translate(-15px); }
+    8% { clip-path: inset(25% 0 35% 0); transform: translate(10px); }
+    10% { clip-path: inset(45% 0 45% 0); transform: translate(-5px); }
+    12% { clip-path: inset(10% 0 75% 0); transform: translate(5px); }
+    14% { clip-path: inset(50% 0 10% 0); transform: translate(-10px); }
+    16% { clip-path: inset(30% 0 50% 0); transform: translate(10px); }
+    18% { clip-path: inset(5% 0 90% 0); transform: translate(-5px); }
+    20% { opacity: 1; clip-path: inset(0 0 0 0); transform: translate(0); }
+    20.1%, 100% { opacity: 0; } /* Invisible for 2.4s */
+}
+    </style>
+
+</head>
+<body>
+
+    <nav>
+        <div class="logo">ALREY<span>'S</span> PROFILE</div>
+        <ul>
+            <li><a href="#" id="nav-hero-section" onclick="navigateTo('hero-section')">Home</a></li>
+            <li>
+                <a href="#">Songs ▼</a>
+                <div class="dropdown">
+                    <a href="https://www.youtube.com/watch?v=OqBuXQLR4Y8" target="_blank" class="music-track">▶ Best Friend - Rex Orange County</a>
+                    <a href="https://www.youtube.com/watch?v=vezI8Opd8a4" target="_blank" class="music-track">▶ A Thousand Years - John Michael Howell, JVKE, ZVC</a>
+                    <a href="https://www.youtube.com/watch?v=Ip6cw8gfHHI" target="_blank" class="music-track">▶ Here with Me - d4vd</a>
+                </div>
+            </li>
+            <li><a href="#" id="nav-about-section" onclick="navigateTo('about-section')">About Me</a></li>
+            <li><a href="#" id="nav-gallery-section" onclick="navigateTo('gallery-section')">Gallery</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="hero" id="hero-section">
+            <div class="hero-text">
+                <div style="color: #000; font-weight: 900; letter-spacing: 5px; margin-bottom: 10px;">STUDENT & DEVELOPER</div>
+                <h1 class="glitch-seizure" data-text="Alrey John Montecillo">
+                 Alrey John<br>Montecillo</h1>
+                <p style="margin-top: 20px; font-size: 18px; max-width: 450px; color: #111; font-weight: 700; border-left: 5px solid #fff; padding-left: 15px;">
+                    "The future belongs to those who believe in the beauty of their dreams."
+                </p>
+            </div>
+            <div class="hero-img-container">
+                <img src="dayum.webp" alt="Alrey" onerror="this.src='https://via.placeholder.com/500x800/fd8903/000000?text=ALREY'">
+            </div>
+        </section>
+
+        <section id="about-section">
+            <div class="about-grid">
+                <div class="glass-card" style="grid-column: span 2;">
+                    <h2 class="section-title">Short Introduction</h2>
+                    <p style="font-size: 20px; line-height: 1.6;">
+                        Hello! My name is <strong>Alrey</strong>. I'm a student who enjoys learning new things, creating projects, and exploring different interests. This website is a simple blog where you can get to know me better.
+                    </p>
+                </div>
+                <div class="glass-card">
+                    <h2 class="section-title">About Me</h2>
+                    <p style="line-height: 1.8; color: #ccc;">
+                        I am passionate about coding, volleyball, and self-improvement. I enjoy working on coding projects, designing websites, and spending time with friends. I believe that growth comes from trying new challenges.
+                    </p>
+                </div>
+                <div class="glass-card">
+                    <h2 class="section-title">Hobbies</h2>
+                    <ul>
+                        <li class="list-item">🎮 Online Gaming</li>
+                        <li class="list-item">💻 Web Development</li>
+                        <li class="list-item">🏐 Volleyball</li>
+                        <li class="list-item">Watching Anime like: (click to see episode 1 ;))</li>
+                    </ul>
+                    <div style="margin-top: 15px;">
+                        <a href="https://hianime.to/watch/one-piece-100?ep=2142" target="_blank" class="anime-link">One Piece</a>
+                        <br>
+                        <a href="https://hianime.to/watch/haikyu-100?ep=1229" target="_blank" class="anime-link">Haikyuu</a>
+                        <br>
+                        <a href="https://hianime.to/watch/dr-stone-100?ep=1229" target="_blank" class="anime-link">Dr. Stone</a>
+                        <br>
+                        <a href="https://hianime.to/watch/rascal-does-not-dream-of-bunny-girl-senpai-100" target="_blank" class="anime-link">Rascal does not Dream of Bunny Girl Senpai</a>
+                    </div>
+                </div>
+                <div class="motto-box">
+                    "In this moment that continuously forces you to hone and polish yourself, for you to be left behind would be a waste."
+                    <br><small style="display:block; text-align:right;">— Yuu Nishinoya</small>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery-section">
+            <div class="folder-container" onclick="toggleGallery()">
+                <div class="folder-tab"></div>
+                <div class="folder-back"></div>
+                <div class="folder-front">SPS 2023-2026</div>
+            </div>
+            <p id="folder-hint" style="color: var(--primary); font-weight: bold; letter-spacing: 2px;">CLICK TO VIEW PICTURES</p>
+
+            <div class="gallery-wrap" id="gallery-grid">
+                <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic1.jpg" alt="Placeholder 1">
+                    <div class="hidden-desc" style="display:none">Grade 9 Promenade - Under the Stars</div>
+                </div>
+                <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic2.jpg" alt="Placeholder 2">
+                    <div class="hidden-desc" style="display:none">Grade 8 Buwan ng Wika</div>
+                </div>
+                <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic3.jpg" alt="Placeholder 3">
+                    <div class="hidden-desc" style="display:none">The strive to become a Volleyball Player</div>
+                </div>
+                <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic4.jpg" alt="Placeholder 4">
+                    <div class="hidden-desc" style="display:none">Grade 10 MAPEH HIPHOP Dance Champions </div>
+                </div>
+                <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic5.jpg" alt="Placeholder 5">
+                    <div class="hidden-desc" style="display:none">Grade 9 Wakanda Forever!</div>
+                </div>
+                <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic6.jpg" alt="Placeholder 6">
+                    <div class="hidden-desc" style="display:none">Dora Milaje</div>
+                </div>
+                 <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic7.jpg" alt="Placeholder 2">
+                    <div class="hidden-desc" style="display:none">Kinder 2 Graduation Day (Valedictorian btw :D) </div>
+                </div>
+                 <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic8.jpg" alt="Placeholder 2">
+                    <div class="hidden-desc" style="display:none">Grade 9 "Black Panther" Dance Palabas Champions</div>
+                </div>
+                 <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic9.jpg" alt="Placeholder 2">
+                    <div class="hidden-desc" style="display:none">Grade 10 "Air Nation" Dance Palabas Back-to-back Champions</div>
+                </div>
+                
+                <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic10.jpg" alt="Placeholder 2">
+                    <div class="hidden-desc" style="display:none">Grade 10 "#airnationisthestrongest"</div>
+                </div>
+
+                 <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic11.jpg" alt="Placeholder 2">
+                    <div class="hidden-desc" style="display:none">Me and my Badminton Goat</div>
+                </div>
+
+                <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic12.jpg" alt="Placeholder 2">
+                    <div class="hidden-desc" style="display:none">Grade 10 Tenacity before the prom!</div>
+                </div>
+
+                <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic13.jpg" alt="Placeholder 2">
+                    <div class="hidden-desc" style="display:none">Grade 9 Generosity -  An end of era that will never be forgotten</div>
+                </div>
+
+                <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic14.jpg" alt="Placeholder 2">
+                    <div class="hidden-desc" style="display:none">Romeo and Juliet</div>
+                </div>
+
+                <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic15.jpg" alt="Placeholder 2">
+                    <div class="hidden-desc" style="display:none">Grade 9 Generosity Class Pictorial</div>
+                </div>
+
+                <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic16.jpg" alt="Placeholder 2">
+                    <div class="hidden-desc" style="display:none">Demettian "Sung Jin Woo" C. Ty</div>
+                </div>
+
+            <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic17.jpg" alt="Placeholder 2">
+                    <div class="hidden-desc" style="display:none">Me and the Alpha</div>
+                </div>
+
+                <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic18.jpg" alt="Placeholder 2">
+                    <div class="hidden-desc" style="display:none">Sophia's 16th Birthday</div>
+                </div>
+
+                <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic19.jpg" alt="Placeholder 2">
+                    <div class="hidden-desc" style="display:none">Lara's 16th Birthday</div>
+                </div>
+
+                <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic20.jpg" alt="Placeholder 2">
+                    <div class="hidden-desc" style="display:none">GnG</div>
+                </div>
+
+                <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic21.jpg" alt="Placeholder 2">
+                    <div class="hidden-desc" style="display:none">Eia's 16th Birthday</div>
+                </div>
+
+                <div class="gallery-item" onclick="openFullscreen(this)">
+                    <img src="pic22.jpg" alt="Placeholder 2">
+                    <div class="hidden-desc" style="display:none">Last Dance Palabas Practice in the place where it all began: Can-Adieng Gym</div>
+                </div>
+
+    <div class="gallery-item" onclick="openFullscreen(this)">
+        <img src="pic23.jpg" alt="Placeholder 2">
+        <div class="hidden-desc" style="display:none">Grade 10 "6 7" Promenade</div>
+    </div>
+
+<div class="gallery-item" onclick="openFullscreen(this)">
+    <video src="vid1.mp4" style="width: 100%; height: 100%; object-fit: cover;" controls></video>
+    <div class="hidden-desc" style="display:none">Grade 10 Tenacity Promenade Transition</div>
+</div>
+
+<div class="gallery-item" onclick="openFullscreen(this)">
+    <video src="vid2.mp4" style="width: 100%; height: 100%; object-fit: cover;"></video>
+    <div class="hidden-desc" style="display:none">After Roleplay Tiktok "Aura"</div>
+
+    
+</div>
+</section>
+</main>
+
+<div class="lightbox" id="lightbox">
+<span class="close-btn" onclick="closeFullscreen()">&times;</span>
+<img id="full-img" src="" style="display: none;">
+<video id="full-video" style="max-width: 90%; max-height: 80%; border: 3px solid var(--primary); display: none;" controls></video>
+<div class="lightbox-desc" id="full-desc"></div>
+</div>
+
+<div id="slash-overlay">
+<div class="slash-part slash-top"></div>
+<div class="slash-part slash-bottom"></div>
+</div>
+
+<script>
+// --- Navigation Logic ---
+function navigateTo(sectionId) {
+const overlay = document.getElementById('slash-overlay');
+overlay.style.display = 'block';
+overlay.classList.add('active-slash');
+
+setTimeout(() => {
+document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+document.getElementById(sectionId).style.display = 'flex';
+
+document.querySelectorAll('nav ul li a').forEach(a => a.classList.remove('active'));
+document.getElementById('nav-' + sectionId).classList.add('active');
+
+overlay.classList.remove('active-slash');
+setTimeout(() => {
+    overlay.style.display = 'none';
+}, 50);
+}, 600);
+}
+
+function toggleGallery() {
+const gallery = document.getElementById('gallery-grid');
+gallery.classList.toggle('active');
+}
+
+function openFullscreen(element) {
+const img = element.querySelector('img');
+const video = element.querySelector('video');
+const desc = element.querySelector('.hidden-desc');
+const fullImg = document.getElementById('full-img');
+const fullVideo = document.getElementById('full-video');
+
+if (video) {
+fullVideo.src = video.src;
+fullVideo.style.display = 'block';
+fullImg.style.display = 'none';
+} else {
+fullImg.src = img.src;
+fullImg.style.display = 'block';
+fullVideo.style.display = 'none';
+}
+
+document.getElementById('full-desc').textContent = desc.textContent;
+document.getElementById('lightbox').style.display = 'flex';
+}
+
+function closeFullscreen() {
+document.getElementById('lightbox').style.display = 'none';
+}
+
+// Close lightbox when clicking outside
+document.getElementById('lightbox').addEventListener('click', function(e) {
+if (e.target === this) closeFullscreen();
+});
+</script>
+</body>
+</html>
